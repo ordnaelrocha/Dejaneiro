@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De Janeiro a Janeiro - Nossa História</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Paletas de Cores Estilo Material Design 3 (Play Store Premium) */
+        :root {
+            --primary: #6366f1; 
+            --primary-light: #eef2ff;
+            --secondary: #4f46e5; 
+            --gradient-start: #4f46e5;
+            --gradient-end: #818cf8;
+            --surface: #ffffff;
+            --background: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-green: #10b981;
+            --accent-green-bg: #ecfdf5;
+            --border: #e2e8f0;
+            --radius-md: 18px;
+            --radius-lg: 24px;
+            --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 8px -1px rgba(15, 23, 42, 0.02);
+            --danger: #ef4444;
+            --danger-bg: #fef2f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-main);
+            padding: 20px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 440px;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            padding-bottom: 32px;
+            position: relative;
+        }
+
+        /* Botão Flutuante Discreto */
+        .theme-toggle-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            z-index: 10;
+        }
+        .theme-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Header Estilo Premium Store */
+        .app-header {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            color: white;
+            padding: 44px 24px 36px 24px;
+            text-align: center;
+        }
+
+        .app-header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .app-header p {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* Sistema de Abas (Navegação Estilo Play Store) */
+        .tabs-container {
+            display: flex;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 0 8px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 16px 4px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: center;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content {
+            padding: 24px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-muted);
+            margin: 28px 0 14px 0;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 4px;
+        }
+
+        /* Cards Estilo Containers Google Store */
+        .profile-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.01);
+            position: relative;
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-info {
+            max-width: 70%;
+        }
+
+        .profile-info h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .profile-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .badge {
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+
+        .badge-rosa { background-color: #fff1f2; color: #f43f5e; }
+        .badge-azul { background-color: #f0f9ff; color: #0284c7; }
+        .badge-verde { background-color: #f0fdf4; color: #16a34a; }
+        .badge-roxo { background-color: #faf5ff; color: #9333ea; }
+
+        /* Linha do Tempo Clean */
+        .time-counter-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .counter-item {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .counter-label {
+            display: flex;
+            flex-direction: column;
+            max-width: 60%;
+        }
+
+        .counter-label .title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .counter-label .date-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .counter-right-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .counter-value {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: #f1f5f9;
+            padding: 6px 14px;
+            border-radius: 30px;
+        }
+
+        .highlight-value {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .timeline-edit-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            padding: 6px;
+            opacity: 0.4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .timeline-edit-btn:hover {
+            opacity: 0.9;
+            transform: rotate(45deg);
+        }
+
+        /* Status de idade interno */
+        .stat-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 14px;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 14px;
+        }
+
+        .stat-box {
+            text-align: left;
+        }
+
+        .stat-box .stat-num {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .stat-box .stat-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        /* Painel SetUp / Editor Refinado de Opções Enxutas */
+        .card-form {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.03);
+            animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            background: #f8fafc;
+            color: var(--text-main);
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+        }
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-mini-delete {
+            color: var(--danger);
+            border-color: rgba(239, 68, 68, 0.2);
+            background: var(--danger-bg);
+            box-shadow: none;
+        }
+
+        .inline-edit-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn-mini {
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        /* Estilo Oculto Forçado para Inputs Inúteis mantidos por compatibilidade lógica */
+        .hidden-logic-field {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <button class="theme-toggle-btn" onclick="alternarTemaClaro()">🎨 Estilo</button>
+
+    <div class="app-header">
+        <h1>De Janeiro a Janeiro</h1>
+        <p>Nossa História Calculada Automaticamente ✨</p>
+    </div>
+
+    <!-- Barra de Abas (Tabs) Separadora -->
+    <div class="tabs-container">
+        <button class="tab-btn active" id="tab-btn-principal" onclick="mudarAba('principal')">🏡 Família Principal</button>
+        <button class="tab-btn" id="tab-btn-outros" onclick="mudarAba('outros')">👥 Outras Pessoas</button>
+    </div>
+
+    <div class="content">
+        
+        <!-- ABA 1: FAMÍLIA PRINCIPAL -->
+        <div id="aba-principal" class="tab-content active">
+            <div class="section-title">
+                <span>✨ Pessoas Principais</span>
+                <button class="inline-edit-btn" onclick="habilitarEdicaoPrincipais()">✏️ Modificar</button>
+            </div>
+            
+            <!-- Painel focado em Nomes, Datas, Subtítulos e Tags -->
+            <div id="painel-edicao-principais" class="card-form" style="display: none;">
+                <label style="font-weight: 700; color: var(--primary); margin-bottom: 16px; font-size: 12px; display: block;">Modificar Configurações:</label>
+                
+                <!-- Campos da Esposa -->
+                <div class="form-group"><label>Nome da Esposa:</label><input type="text" id="edit-nome-esposa"></div>
+                <div class="form-group"><label>Subtítulo da Esposa:</label><input type="text" id="edit-sub-esposa"></div>
+                <div class="form-group"><label>Tag da Esposa:</label><input type="text" id="edit-tag-esposa"></div>
+                <div class="form-group"><label>Nascimento da Esposa (DD/MM/AAAA):</label><input type="text" id="edit-nasc-esposa"></div>
+                
+                <hr style="border: 0; border-top: 1px solid var(--border); margin: 16px 0;">
+
+                <!-- Campos da Filha -->
+                <div class="form-group"><label>Nome da Filha:</label><input type="text" id="edit-nome-filha"></div>
+                <div class="form-group"><label>Subtítulo da Filha:</label><input type="text" id="edit-sub-filha"></div>
+                <div class="form-group"><label>Tag da Filha:</label><input type="text" id="edit-tag-filha"></div>
+                <div class="form-group"><label>Nascimento da Filha (DD/MM/AAAA):</label><input type="text" id="edit-nasc-belinha"></div>
+                
+                <hr style="border: 0; border-top: 1px solid var(--border); margin: 16px 0;">
+                
+                <!-- Datas de Relacionamento -->
+                <div class="form-group"><label>Data do Casamento (DD/MM/AAAA):</label><input type="text" id="edit-data-casamento"></div>
+                <div class="form-group"><label>Início do Noivado (DD/MM/AAAA):</label><input type="text" id="edit-ini-noivado"></div>
+                <div class="form-group"><label>Início do Namoro (DD/MM/AAAA):</label><input type="text" id="edit-ini-namoro"></div>
+
+                <!-- Inputs mantidos ocultos por compatibilidade lógica secundária -->
+                <div class="hidden-logic-field">
+                    <select id="edit-color-esposa"><option value="rosa"></option></select>
+                    <select id="edit-color-filha"><option value="azul"></option></select>
+                    <input type="text" id="edit-t1-title"><input type="text" id="edit-t2-title"><input type="text" id="edit-t3-title"><input type="text" id="edit-tt-title">
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn-primary" onclick="salvarDatasPrincipais()" style="flex: 2;">Salvar Alterações</button>
+                    <button class="btn-primary btn-mini-delete" onclick="excluirDadosPrincipais()" style="flex: 1; padding: 0; font-size: 13px;">Limpar</button>
+                </div>
+            </div>
+
+            <!-- Card da Esposa -->
+            <div class="profile-card" id="card-esposa">
+                <div class="profile-header">
+                    <div class="profile-info">
+                        <h3 id="label-nome-esposa">Cássia Rocha</h3>
+                        <p id="label-sub-esposa">Esposa Dedicada & Parceira de Vida</p>
+                    </div>
+                    <span class="badge badge-rosa" id="tag-esposa">Esposa</span>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-box">
+                        <div class="stat-num" id="esposa-tempo-calc">--</div>
+                        <div class="stat-desc">Idade Calculada</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="esposa-date-label">--/--/----</div>
+                        <div class="stat-desc">Nascimento</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card da Filha -->
+            <div class="profile-card" id="card-filha">
+                <div class="profile-header">
+                    <div class="profile-info">
+                        <h3 id="label-nome-filha">Isabela Rocha (Belinha)</h3>
+                        <p id="label-sub-filha">O melhor presente de nossas vidas</p>
+                    </div>
+                    <span class="badge badge-azul" id="tag-filha">Filha</span>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-box">
+                        <div class="stat-num" id="belinha-age">--</div>
+                        <div class="stat-desc">Idade Calculada</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="belinha-date-label">14/04/2025</div>
+                        <div class="stat-desc">Nascimento</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LINHA DO TEMPO SIGNIFICATIVA -->
+            <div class="section-title">⏳ Linha do Tempo</div>
+            <div class="time-counter-grid">
+                <!-- CASAMENTO -->
+                <div class="counter-item" id="item-casamento">
+                    <div class="counter-label">
+                        <span class="title" id="lbl-t1-title">💍 Tempo de Casados</span>
+                        <span class="date-sub" id="sub-casamento">Desde --/--/----</span>
+                    </div>
+                    <div class="counter-right-wrapper">
+                        <div class="counter-value highlight-value" id="count-casamento">--</div>
+                        <button class="timeline-edit-btn" onclick="editarItemLinhaTempo('casamento')">⚙️</button>
+                    </div>
+                </div>
+
+                <!-- NOIVADO -->
+                <div class="counter-item" id="item-noivado">
+                    <div class="counter-label">
+                        <span class="title" id="lbl-t2-title">💎 Tempo de Noivado</span>
+                        <span class="date-sub" id="sub-noivado">De --/--/---- até --/--/----</span>
+                    </div>
+                    <div class="counter-right-wrapper">
+                        <div class="counter-value" id="count-noivado">--</div>
+                        <button class="timeline-edit-btn" onclick="editarItemLinhaTempo('noivado')">⚙️</button>
+                    </div>
+                </div>
+
+                <!-- NAMORO -->
+                <div class="counter-item" id="item-namoro">
+                    <div class="counter-label">
+                        <span class="title" id="lbl-t3-title">❤️ Tempo de Namoro</span>
+                        <span class="date-sub" id="sub-namoro">De --/--/---- até --/--/----</span>
+                    </div>
+                    <div class="counter-right-wrapper">
+                        <div class="counter-value" id="count-namoro">--</div>
+                        <button class="timeline-edit-btn" onclick="editarItemLinhaTempo('namoro')">⚙️</button>
+                    </div>
+                </div>
+
+                <!-- TEMPO TOTAL JUNTOS -->
+                <div class="counter-item" id="item-total">
+                    <div class="counter-label">
+                        <span class="title" id="lbl-tt-title">🌱 História Total Juntos</span>
+                        <span class="date-sub" id="sub-total">Desde o primeiro "Sim"</span>
+                    </div>
+                    <div class="counter-right-wrapper">
+                        <div class="counter-value" id="count-total" style="background: var(--accent-green-bg); color: var(--accent-green);">--</div>
+                        <button class="timeline-edit-btn" onclick="editarItemLinhaTempo('total')">⚙️</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ABA 2: OUTRAS PESSOAS ADICIONADAS -->
+        <div id="aba-outros" class="tab-content">
+            <div class="section-title">👥 Outras Pessoas Calculadas</div>
+            <div id="custom-members-container"></div>
+
+            <div class="section-title">➕ Adicionar Nova Pessoa</div>
+            <div class="card-form">
+                <div class="form-group">
+                    <label>Nome Completo:</label>
+                    <input type="text" id="new-custom-name" placeholder="Ex: Diego Rocha">
+                </div>
+                <div class="form-group">
+                    <label>Subtítulo / Descrição:</label>
+                    <input type="text" id="new-custom-sub" placeholder="Ex: Meu Irmão / Grande Amigo" value="Membro da nossa caminhada">
+                </div>
+                <div class="form-group">
+                    <label>Tag / Identificador:</label>
+                    <input type="text" id="new-custom-badge" placeholder="Ex: Família, Irmão, Rival" value="Família">
+                </div>
+                <div class="form-group">
+                    <label>Data Registrada (DD/MM/AAAA):</label>
+                    <input type="text" id="new-custom-date" placeholder="Ex: 20/05/1995">
+                </div>
+                
+                <div class="hidden-logic-field">
+                    <select id="new-custom-color"><option value="roxo" selected></option></select>
+                    <select id="new-custom-type"><option value="idade" selected></option></select>
+                </div>
+                
+                <button class="btn-primary" onclick="addCustomMember()">Adicionar e Calcular</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const temasClaros = [
+        { primary: "#6366f1", primaryLight: "#eef2ff", secondary: "#4f46e5", gStart: "#4f46e5", gEnd: "#818cf8", bg: "#f8fafc", surface: "#ffffff", text: "#0f172a" },
+        { primary: "#0284c7", primaryLight: "#e0f2fe", secondary: "#0d9488", gStart: "#0284c7", gEnd: "#3b82f6", bg: "#f8fafc", surface: "#ffffff", text: "#0f172a" },
+        { primary: "#059669", primaryLight: "#d1fae5", secondary: "#4f46e5", gStart: "#059669", gEnd: "#10b981", bg: "#f8fafc", surface: "#ffffff", text: "#0f172a" }
+    ];
+
+    let indiceTemaAtual = parseInt(localStorage.getItem('gf_theme_idx')) || 0;
+
+    function aplicarTema(idx) {
+        const t = temasClaros[idx];
+        const r = document.documentElement.style;
+        r.setProperty('--primary', t.primary);
+        r.setProperty('--primary-light', t.primaryLight);
+        r.setProperty('--secondary', t.secondary);
+        r.setProperty('--gradient-start', t.gStart);
+        r.setProperty('--gradient-end', t.gEnd);
+        r.setProperty('--background', t.bg);
+        r.setProperty('--surface', t.surface);
+        r.setProperty('--text-main', t.text);
+    }
+
+    function alternarTemaClaro() {
+        indiceTemaAtual = (indiceTemaAtual + 1) % temasClaros.length;
+        localStorage.setItem('gf_theme_idx', indiceTemaAtual);
+        aplicarTema(indiceTemaAtual);
+    }
+
+    function mudarAba(aba) {
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+        if(aba === 'principal') {
+            document.getElementById('aba-principal').classList.add('active');
+            document.getElementById('tab-btn-principal').classList.add('active');
+        } else {
+            document.getElementById('aba-outros').classList.add('active');
+            document.getElementById('tab-btn-outros').classList.add('active');
+        }
+    }
+
+    const defaultDatasPrincipais = {
+        nomeEsposa: "Cássia Rocha", subEsposa: "Esposa Dedicada & Parceira de Vida", tagEsposa: "Esposa", corEsposa: "rosa", nascimentoEsposa: "",
+        nomeFilha: "Isabela Rocha (Belinha)", subFilha: "O melhor presente de nossas vidas", tagFilha: "Filha", corFilha: "azul",
+        nascimentoBelinha: "14/04/2025",
+        t1Title: "💍 Tempo de Casados", casamento: "12/12/2025",
+        t2Title: "💎 Tempo de Noivado", inicioNoivado: "12/06/2025",
+        t3Title: "❤️ Tempo de Namoro", inicioNamoro: "12/12/2023",
+        ttTitle: "🌱 História Total Juntos"
+    };
+
+    let datasPrincipais = JSON.parse(localStorage.getItem('gf_principais')) || defaultDatasPrincipais;
+    let customMembers = JSON.parse(localStorage.getItem('gf_custom_members')) || [];
+
+    function converterStrParaDate(str) {
+        if(!str) return null;
+        const partes = str.split('/');
+        if(partes.length === 3) {
+            const dia = parseInt(partes[0], 10);
+            const mes = parseInt(partes[1], 10) - 1;
+            const ano = parseInt(partes[2], 10);
+            if(!isNaN(dia) && !isNaN(mes) && !isNaN(ano)) {
+                return new Date(ano, mes, dia, 0, 0, 0, 0);
+            }
+        }
+        return null;
+    }
+
+    function calcularDiferencaExtensa(dataInicioStr, dataFimStr = null) {
+        const inicio = converterStrParaDate(dataInicioStr);
+        if(!inicio) return dataInicioStr || "---";
+
+        let fim = new Date();
+        if(dataFimStr) {
+            const tempFim = converterStrParaDate(dataFimStr);
+            if(tempFim) fim = tempFim;
+        }
+        fim.setHours(0,0,0,0);
+
+        let anos = fim.getFullYear() - inicio.getFullYear();
+        let meses = fim.getMonth() - inicio.getMonth();
+        let dias = fim.getDate() - inicio.getDate();
+
+        if (dias < 0) {
+            meses--;
+            const copiaInical = new Date(fim.getFullYear(), fim.getMonth(), 0);
+            dias += copiaInical.getDate();
+        }
+
+        if (meses < 0) {
+            anos--;
+            meses += 12;
+        }
+
+        let resultado = [];
+        if (anos > 0) resultado.push(`${anos}a`);
+        if (meses > 0) resultado.push(`${meses}m`);
+        if (dias > 0 || resultado.length === 0) resultado.push(`${dias}d`);
+
+        return resultado.join(', ');
+    }
+
+    function atualizarPainel() {
+        aplicarTema(indiceTemaAtual);
+
+        // Atualização da Esposa
+        document.getElementById('label-nome-esposa').textContent = datasPrincipais.nomeEsposa || "---";
+        document.getElementById('label-sub-esposa').textContent = datasPrincipais.subEsposa || "Esposa Dedicada & Parceira de Vida";
+        document.getElementById('tag-esposa').textContent = datasPrincipais.tagEsposa || "Esposa";
+        document.getElementById('esposa-date-label').textContent = datasPrincipais.nascimentoEsposa || "--/--/----";
+        document.getElementById('esposa-tempo-calc').textContent = calcularDiferencaExtensa(datasPrincipais.nascimentoEsposa);
+        
+        // Atualização da Filha
+        document.getElementById('label-nome-filha').textContent = datasPrincipais.nomeFilha || "---";
+        document.getElementById('label-sub-filha').textContent = datasPrincipais.subFilha || "O melhor presente de nossas vidas";
+        document.getElementById('tag-filha').textContent = datasPrincipais.tagFilha || "Filha";
+        document.getElementById('belinha-date-label').textContent = datasPrincipais.nascimentoBelinha || "--/--/----";
+        document.getElementById('belinha-age').textContent = calcularDiferencaExtensa(datasPrincipais.nascimentoBelinha);
+
+        document.getElementById('card-esposa').style.display = datasPrincipais.nomeEsposa ? 'block' : 'none';
+        document.getElementById('card-filha').style.display = datasPrincipais.nomeFilha ? 'block' : 'none';
+
+        // Linha do tempo
+        document.getElementById('lbl-t1-title').textContent = datasPrincipais.t1Title || "💍 Tempo de Casados";
+        document.getElementById('sub-casamento').textContent = `Desde ${datasPrincipais.casamento || '--/--/----'}`;
+        document.getElementById('count-casamento').textContent = calcularDiferencaExtensa(datasPrincipais.casamento);
+
+        document.getElementById('lbl-t2-title').textContent = datasPrincipais.t2Title || "💎 Tempo de Noivado";
+        document.getElementById('sub-noivado').textContent = `De ${datasPrincipais.inicioNoivado || '--/--/----'} até ${datasPrincipais.casamento || '--/--/----'}`;
+        document.getElementById('count-noivado').textContent = calcularDiferencaExtensa(datasPrincipais.inicioNoivado, datasPrincipais.casamento);
+
+        document.getElementById('lbl-t3-title').textContent = datasPrincipais.t3Title || "❤️ Tempo de Namoro";
+        document.getElementById('sub-namoro').textContent = `De ${datasPrincipais.inicioNamoro || '--/--/----'} até ${datasPrincipais.inicioNoivado || '--/--/----'}`;
+        document.getElementById('count-namoro').textContent = calcularDiferencaExtensa(datasPrincipais.inicioNamoro, datasPrincipais.inicioNoivado);
+
+        document.getElementById('lbl-tt-title').textContent = datasPrincipais.ttTitle || "🌱 História Total Juntos";
+        document.getElementById('sub-total').textContent = `Desde o primeiro "Sim" (${datasPrincipais.inicioNamoro || '--/--/----'})`;
+        document.getElementById('count-total').textContent = calcularDiferencaExtensa(datasPrincipais.inicioNamoro);
+
+        renderizarMembrosCustomizados();
+    }
+
+    function habilitarEdicaoPrincipais() {
+        const painel = document.getElementById('painel-edicao-principais');
+        if(painel.style.display === 'none') {
+            document.getElementById('edit-nome-esposa').value = datasPrincipais.nomeEsposa || '';
+            document.getElementById('edit-sub-esposa').value = datasPrincipais.subEsposa || '';
+            document.getElementById('edit-tag-esposa').value = datasPrincipais.tagEsposa || '';
+            document.getElementById('edit-nasc-esposa').value = datasPrincipais.nascimentoEsposa || '';
+
+            document.getElementById('edit-nome-filha').value = datasPrincipais.nomeFilha || '';
+            document.getElementById('edit-sub-filha').value = datasPrincipais.subFilha || '';
+            document.getElementById('edit-tag-filha').value = datasPrincipais.tagFilha || '';
+            document.getElementById('edit-nasc-belinha').value = datasPrincipais.nascimentoBelinha || '';
+
+            document.getElementById('edit-data-casamento').value = datasPrincipais.casamento || '';
+            document.getElementById('edit-ini-noivado').value = datasPrincipais.inicioNoivado || '';
+            document.getElementById('edit-ini-namoro').value = datasPrincipais.inicioNamoro || '';
+
+            document.getElementById('edit-color-esposa').value = datasPrincipais.corEsposa || 'rosa';
+            document.getElementById('edit-color-filha').value = datasPrincipais.corFilha || 'azul';
+            document.getElementById('edit-t1-title').value = datasPrincipais.t1Title || '💍 Tempo de Casados';
+            document.getElementById('edit-t2-title').value = datasPrincipais.t2Title || '💎 Tempo de Noivado';
+            document.getElementById('edit-t3-title').value = datasPrincipais.t3Title || '❤️ Tempo de Namoro';
+            document.getElementById('edit-tt-title').value = datasPrincipais.ttTitle || '🌱 História Total Juntos';
+
+            painel.style.display = 'block';
+            painel.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            painel.style.display = 'none';
+        }
+    }
+
+    function editarItemLinhaTempo(tipo) {
+        habilitarEdicaoPrincipais();
+        document.getElementById('painel-edicao-principais').style.display = 'block';
+        
+        let elementoFoco;
+        if(tipo === 'casamento') elementoFoco = document.getElementById('edit-data-casamento');
+        if(tipo === 'noivado') elementoFoco = document.getElementById('edit-ini-noivado');
+        if(tipo === 'namoro') elementoFoco = document.getElementById('edit-ini-namoro');
+        if(tipo === 'total') elementoFoco = document.getElementById('edit-ini-namoro');
+        
+        if(elementoFoco) {
+            setTimeout(() => {
+                elementoFoco.focus();
+                elementoFoco.select();
+            }, 100);
+        }
+    }
+
+    function salvarDatasPrincipais() {
+        datasPrincipais.nomeEsposa = document.getElementById('edit-nome-esposa').value.trim();
+        datasPrincipais.subEsposa = document.getElementById('edit-sub-esposa').value.trim();
+        datasPrincipais.tagEsposa = document.getElementById('edit-tag-esposa').value.trim();
+        datasPrincipais.nascimentoEsposa = document.getElementById('edit-nasc-esposa').value.trim();
+
+        datasPrincipais.nomeFilha = document.getElementById('edit-nome-filha').value.trim();
+        datasPrincipais.subFilha = document.getElementById('edit-sub-filha').value.trim();
+        datasPrincipais.tagFilha = document.getElementById('edit-tag-filha').value.trim();
+        datasPrincipais.nascimentoBelinha = document.getElementById('edit-nasc-belinha').value.trim();
+
+        datasPrincipais.casamento = document.getElementById('edit-data-casamento').value.trim();
+        datasPrincipais.inicioNoivado = document.getElementById('edit-ini-noivado').value.trim();
+        datasPrincipais.inicioNamoro = document.getElementById('edit-ini-namoro').value.trim();
+
+        localStorage.setItem('gf_principais', JSON.stringify(datasPrincipais));
+        document.getElementById('painel-edicao-principais').style.display = 'none';
+        atualizarPainel();
+    }
+
+    function excluirDadosPrincipais() {
+        if(confirm("Deseja realmente limpar todos os dados do painel?")){
+            datasPrincipais = { nomeEsposa: "", subEsposa: "", tagEsposa: "", corEsposa: "rosa", nascimentoEsposa: "", nomeFilha: "", subFilha: "", tagFilha: "", corFilha: "azul", nascimentoBelinha: "", t1Title: "💍 Tempo de Casados", casamento: "", t2Title: "💎 Tempo de Noivado", inicioNoivado: "", t3Title: "❤️ Tempo de Namoro", inicioNamoro: "", ttTitle: "🌱 História Total Juntos" };
+            localStorage.setItem('gf_principais', JSON.stringify(datasPrincipais));
+            document.getElementById('painel-edicao-principais').style.display = 'none';
+            atualizarPainel();
+        }
+    }
+
+    function addCustomMember() {
+        const nameInput = document.getElementById('new-custom-name');
+        const subInput = document.getElementById('new-custom-sub');
+        const badgeInput = document.getElementById('new-custom-badge');
+        const dateInput = document.getElementById('new-custom-date');
+
+        if(!nameInput.value.trim() || !dateInput.value.trim()) {
+            alert('Por favor, preencha pelo menos o nome e a data!');
+            return;
+        }
+
+        const novoMembro = {
+            id: Date.now().toString(),
+            name: nameInput.value.trim(),
+            sub: subInput.value.trim() || "Membro da nossa caminhada",
+            badge: badgeInput.value.trim() || "Família",
+            color: "roxo",
+            date: dateInput.value.trim(),
+            type: "idade"
+        };
+
+        customMembers.push(novoMembro);
+        localStorage.setItem('gf_custom_members', JSON.stringify(customMembers));
+        
+        nameInput.value = ''; subInput.value = 'Membro da nossa caminhada'; badgeInput.value = 'Família'; dateInput.value = '';
+        atualizarPainel();
+    }
+
+    function deletarMembro(id) {
+        if(confirm("Deseja remover este card?")) {
+            customMembers = customMembers.filter(m => m.id !== id);
+            localStorage.setItem('gf_custom_members', JSON.stringify(customMembers));
+            atualizarPainel();
+        }
+    }
+
+    function editarMembro(id) {
+        const m = customMembers.find(m => m.id === id);
+        if(m) {
+            const novoNome = prompt("Altere o nome:", m.name);
+            const novoSub = prompt("Altere o subtítulo / descrição:", m.sub);
+            const novaTag = prompt("Altere a tag:", m.badge);
+            const novaData = prompt("Altere a data (DD/MM/AAAA):", m.date);
+            
+            if(novoNome && novoNome.trim() && novaData) {
+                m.name = novoNome.trim();
+                m.sub = novoSub ? novoSub.trim() : "Membro da nossa caminhada";
+                m.badge = novaTag ? novaTag.trim() : "Família";
+                m.date = novaData.trim();
+                localStorage.setItem('gf_custom_members', JSON.stringify(customMembers));
+                atualizarPainel();
+            }
+        }
+    }
+
+    function renderizarMembrosCustomizados() {
+        const container = document.getElementById('custom-members-container');
+        container.innerHTML = '';
+
+        if(customMembers.length === 0) {
+            container.innerHTML = `<p style="font-size: 13px; color: var(--text-muted); text-align: center; padding: 18px; background: #ffffff; border-radius:16px; border:1px dashed var(--border);">Nenhuma pessoa extra adicionada.</p>`;
+            return;
+        }
+
+        customMembers.forEach(m => {
+            const tempoCalculado = calcularDiferencaExtensa(m.date);
+
+            const card = document.createElement('div');
+            card.className = 'profile-card';
+            
+            card.innerHTML = `
+                <div class="profile-header">
+                    <div class="profile-info">
+                        <h3>${m.name}</h3>
+                        <p>${m.sub}</p>
+                    </div>
+                    <span class="badge badge-roxo">${m.badge}</span>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-box">
+                        <div class="stat-num">${tempoCalculado}</div>
+                        <div class="stat-desc">Tempo Decorrido</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num">${m.date}</div>
+                        <div class="stat-desc">Data Registrada</div>
+                    </div>
+                </div>
+                <div class="btn-actions" style="justify-content: flex-end;">
+                    <button class="btn-mini" onclick="editarMembro('${m.id}')">✏️ Editar</button>
+                    <button class="btn-mini btn-mini-delete" onclick="deletarMembro('${m.id}')">🗑️ Remover</button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    window.onload = atualizarPainel;
+</script>
+
+</body>
+</html>
